@@ -87,7 +87,10 @@ Example:
 
 ## Folder
 The **`nmk`** cache folder is used to store logs, and temporary files to speed up following builds.
-It can be configured using the **`-c, --cache`** option. Default cache folder is **`.nmk`** (relative to current working directory).
+
+It can be configured using the **`-c, --cache`** option.
+
+Default cache folder is **`.nmk`** (relative to current working directory).
 
 ## Clear
 When using **`--no-cache`** option, the cache folder is cleared before running the build.
@@ -97,4 +100,9 @@ When using **`--no-cache`** option, the cache folder is cleared before running t
 # Project
 
 The project file is the main entry point to declare tasks for **`nmk`** build.
-It is configured using the **`-p, --project`** option. Default project file is **`nmk.yml`** (relative to current working directory).
+
+It is configured using the **`-p, --project`** option.
+
+Default project file is **`nmk.yml`** (relative to current working directory).
+
+Project file is a [YAML](https://yaml.org/) file, and has to conform with [this format](Project-file-format).
