@@ -1,0 +1,1 @@
+Project files for **`nmk`** are YAML files, and have to conform with the format described on this page.
