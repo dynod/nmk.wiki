@@ -1,4 +1,4 @@
-This page lists the supported **`nmk`** command line options.
+This page describes basic **`nmk`** usage and the supported command line options.
 
 Use **`nmk -h`** to get live help about these options in the terminal.
 
@@ -53,13 +53,19 @@ kept before being deleted. At the moment, log file size + backup count is hard c
 Logs can be completely disabled (both displayed and persisted ones) if the **`--no-logs`** option is used.
 
 ## Format
-In quiet/info mode, logs are displayed using this format: **`<day> <time> [<level>] <emoji> - <string>`**
+In quiet/info mode, logs are displayed using this format:
+> **`<day> <time> [<level>] <emoji> - <string>`**
+
+Example:
 ```
 2022-01-26 17:39:06 [I] ⏬ - Caching remote references...
 2022-01-26 17:39:07 [I] 🏁 - Nothing to do
 ```
 
-In verbose mode, logs are displayed with a bit mode details, using this format: **`<day> <time>.<ms> [<level>] <logger> <emoji> - <string> - <file>:<function>:<line>`**
+In verbose mode, logs are displayed with a bit mode details, using this format:
+> **`<day> <time>.<ms> [<level>] <logger> <emoji> - <string> - <file>:<function>:<line>`**
+
+Example:
 ```
 2022-01-26 17:39:06.936 [D] nmk 🐛 - ----- nmk version 0.0.0.post10+g2b08b30 ----- - logs.py:log:44
 2022-01-26 17:39:06.936 [D] nmk 🐛 - called with args: Namespace(cache=PosixPath('.nmk'), log_file='{cache}/nmk.log', log_level=20, no_cache=True, no_logs=False, project=PosixPath('src/tests/templates/remote_repo_ref_valid.yml'), start_time=datetime.datetime(2022, 1, 26, 17, 39, 6, 935057), tasks=[]) - logs.py:log:44
@@ -74,3 +80,14 @@ In verbose mode, logs are displayed with a bit mode details, using this format: 
 2022-01-26 17:39:07.408 [D] nmk 🐛 - Loading model from .nmk/cache/edf58043604736a533989f7425cb03b96c283386/nmk-main/src/tests/templates/simplest.yml - logs.py:log:44
 2022-01-26 17:39:07.413 [I] nmk 🏁 - Nothing to do - logs.py:log:44
 ```
+
+***
+
+# Cache
+
+## Folder
+The **`nmk`** cache folder is used to store logs, and temporary files to speed up following builds.
+It can be configured using the **`--cache`** option. Default cache folder is **`.nmk`** (relative to current working directory).
+
+## Clear
+When using **`--no-cache`** option, the cache folder is cleared before running the build.
