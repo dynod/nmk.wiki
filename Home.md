@@ -4,3 +4,4 @@
 
 Documentation pages:
 * [Basic usage and command line options](Basic-usage)
+* [Project file format](Project-file-format)
