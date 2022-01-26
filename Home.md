@@ -3,4 +3,4 @@
 * shareable/reusable/factorized build logic between projects
 
 Documentation pages:
-* [Command line options](Command-line-options)
+* [Basic usage and command line options](Basic-usage)
