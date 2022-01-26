@@ -4,18 +4,6 @@ Project files for **`nmk`** are [YAML](https://yaml.org/) files, and have to con
 
 Project files can reference any other project file. This allows to break down the build definition into a very modular layout, by mixing local project tasks with remote "plug-ins" providing reusable tasks.
 
-Example:
-```
-refs:
-    - someOtherProject.yml
-    - <sampleRepo>/src/tests/templates/simplest.yml
-    - sampleRepo: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main
-    - <workspaceRepo>/common.yml
-    - workspaceRepo:
-        remote: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main
-        local: ../..
-```
-
 References are defined as an array value for **`refs`** top-level project property.
 
 ## Local references
@@ -27,3 +15,47 @@ Any project file can reference any other local project file, by simply specifyin
 >     - someOtherProject.yml
 > ```
 
+## Repository references
+The other way to declare a project reference is to declare it relative to a repository.
+
+### Repository definition
+A repository is defined either as:
+- a simple string defining the repository remote URL
+- an object allowing to define more details about the repository, including:
+  - its **`remote`** URL (mandatory)
+  - its **`local`** path (optional; if expected to be found as cloned locally; typically happens when the referencing project is cloned as a submodule)
+
+> Example:
+> ```
+> refs:
+>     - sampleRepo: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main
+>     - workspaceRepo:
+>         remote: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/shared
+>         local: ../../shared
+> ```
+
+The **`remote`** URL is expected to point at a remote archive. Supported archive formats are:
+- zip
+- tar, tar.*, tgz
+
+This archive will be extracted in the **`nmk`** [cache folder](Basic-usage#cache). Optionally, the URL may be appended with a **`!<path>`** suffix, allowing to specify a sub-folder as the repository root.
+
+If a **`local`** path is specified, **`nmk`** will check if the corresponding path (relative to current project file containing directory) exists:
+- if yes, references will be searched in this local path, and the remote archive won't be cached.
+- if it doesn't exist, **`nmk`** will simply ignore it and get back to the remote archive extraction behavior.
+
+### Repository relative reference
+A repository relative reference is declared by using this syntax: **`<repo name>/path/to/file.yml`**
+
+Note that the **`refs`** array order is meaningless regarding repositories definition vs. repository relative references.
+
+> Example:
+> ```
+> refs:
+>     - sampleRepo: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main
+>     - <sampleRepo>/src/tests/templates/simplest.yml
+>     - <workspaceRepo>/common.yml
+>     - workspaceRepo:
+>         remote: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/shared
+>         local: ../../shared
+```
