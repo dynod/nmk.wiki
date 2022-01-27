@@ -7,7 +7,9 @@ Project files can reference any other project file. This allows to break down th
 References are defined as an array value for **`refs`** top-level project property.
 
 ## Local references
-Any project file can reference any other local project file, by simply specifying its path. Relative paths are reckoned relatively to referencing project file parent directory. Absolute paths are accepted, but will raise a warning during the build (using absolute paths is typically non-portable, and should be avoided).
+Any project file can reference any other project file, by simply specifying its path. Following paths are supported:
+- relative paths (reckoned relatively to referencing project file parent directory)
+- absolute paths (accepted, but will raise a warning during the build; using absolute paths is typically non-portable, and should be avoided)
 
 > Example:
 > ```
@@ -15,10 +17,22 @@ Any project file can reference any other local project file, by simply specifyin
 >     - someOtherProject.yml
 > ```
 
-## Repository references
-The other way to declare a project reference is to declare it relative to a repository.
+## HTTP references
+A project file can reference another project file using an HTTP URL. Following URLS are supported:
+- direct URL to a YAML project file
+- URL to a remote archive, with a sub-path to a YAML project file inside this archive (see below for supported archive formats)
 
-### Repository definition
+> Example:
+> ```
+> refs:
+>     - https://github.com/dynod/nmk/raw/main/src/tests/templates/simplest.yml
+>     - https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/src/tests/templates/simplest.yml
+> ```
+
+> **Note:**
+> When using direct URL, if the referenced file uses itself local relative references, these references won't be resolved and build will end with an error
+
+## Repository definition
 A repository is defined either as:
 - a simple string defining the repository remote URL
 - an object allowing to define more details about the repository, including:
@@ -44,7 +58,7 @@ If a **`local`** path is specified, **`nmk`** will check if the corresponding pa
 - if yes, references will be searched in this local path, and the remote archive won't be cached.
 - if it doesn't exist, **`nmk`** will simply ignore it and get back to the remote archive extraction behavior.
 
-### Repository relative reference
+## Repository relative reference
 A repository relative reference is declared by using this syntax: **`<repo name>/path/to/file.yml`**
 
 Note that the **`refs`** array order is meaningless regarding repositories definition vs. repository relative references.
