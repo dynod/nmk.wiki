@@ -101,7 +101,7 @@ When using **`--no-cache`** option, the cache folder is cleared before running t
 
 The project file is the main entry point to declare tasks for **`nmk`** build.
 
-It is configured using the **`-p, --project`** option, and can be either a local path, or a remote URL (see [supported URLs](Project-file-format#http-references))
+It is configured using the **`-p, --project`** option, and can be either a local path, or a remote URL (see [supported URLs](Project-file-format#url-references))
 
 Default project file is **`nmk.yml`** (relative to current working directory).
 
