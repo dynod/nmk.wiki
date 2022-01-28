@@ -1,5 +1,10 @@
 Project files for **`nmk`** are [YAML](https://yaml.org/) files, and have to conform with the format described on this page.
 
+# Version
+
+Project files don't embed any version at the moment, since there is only one file format version.
+Versioning may be introduced in the future if needed.
+
 # References
 
 Project files can reference any other project file. This allows to break down the build definition into a very modular layout, by mixing local project tasks with remote "plug-ins" providing reusable tasks.
