@@ -17,20 +17,29 @@ Any project file can reference any other project file, by simply specifying its 
 >     - someOtherProject.yml
 > ```
 
-## HTTP references
-A project file can reference another project file using an HTTP URL. Following URLS are supported:
-- direct URL to a YAML project file
-- URL to a remote archive, with a sub-path to a YAML project file inside this archive (see below for supported archive formats)
+## URL references
+A project file can reference another project file using an URL. Following URLS are supported:
+- direct HTTP URL to a YAML project file
+> **Note:**
+> When using direct URL, if the referenced file uses itself local relative references, these references won't be resolved and build will end with an error
+- HTTP URL to a remote archive, with a sub-path to a YAML project file inside this archive.
+This archive will be extracted in the **`nmk`** [cache folder](Basic-usage#cache).
+The project sub-path is specified using a **`!<path>`** suffix, identifying the path relatively to the archive root.
+Supported archive formats are:
+  - zip
+  - tar, tar.*, tgz
+- **`github://`** URL, which is a shortcut to Github generated ZIP files for branches and tags.
+The exact syntax is **`github://<people>/<repo>/<version>/<subpath>`**, which translates to:
+  - **`https://github.com/<people>/<repo>/archive/refs/tag/<version>.zip!<repo>-<version>/<sub-path>`** if version starts with a digit (assuming that **`<version>`** is a tag name)
+  - **`https://github.com/<people>/<repo>/archive/refs/heads/<version>.zip!<repo>-<version>/<sub-path>`** otherwise (assuming that **`<version>`** is a branch name)
 
 > Example:
 > ```
 > refs:
 >     - https://github.com/dynod/nmk/raw/main/src/tests/templates/simplest.yml
 >     - https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/src/tests/templates/simplest.yml
+>     - github://dynod/nmk/main/src/tests/templates/simplest.yml # Same as above, but shorter version!
 > ```
-
-> **Note:**
-> When using direct URL, if the referenced file uses itself local relative references, these references won't be resolved and build will end with an error
 
 ## Repository definition
 A repository is defined either as:
@@ -48,11 +57,7 @@ A repository is defined either as:
 >         local: ../../shared
 > ```
 
-The **`remote`** URL is expected to point at a remote archive. Supported archive formats are:
-- zip
-- tar, tar.*, tgz
-
-This archive will be extracted in the **`nmk`** [cache folder](Basic-usage#cache). Optionally, the URL may be appended with a **`!<path>`** suffix, allowing to specify a sub-folder as the repository root.
+The **`remote`** URL is expected to point at a remote archive (see above for supported URL and archive formats).
 
 If a **`local`** path is specified, **`nmk`** will check if the corresponding path (relative to current project file containing directory) exists:
 - if yes, references will be searched in this local path, and the remote archive won't be cached.
