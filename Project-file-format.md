@@ -96,9 +96,12 @@ Configuration is defined as an object value for **`config`** top-level project p
 
 ## Overriding items
 
-Any project file can override a config item defined by another referenced project file, with following restrictions:
+Any project file can override a config item defined by another referenced project file, with behavior explained in following chapters.
 
-- when overriding an item, the value type can't change (e.g. a string item must be overridden by a string value)
+### Overridden value type
+
+When overriding an item, the value type can't change (e.g. a string item must be overridden by a string value)
+
 > Example of invalid override
 >
 > file1.yml:
@@ -115,7 +118,10 @@ Any project file can override a config item defined by another referenced projec
 >   someItem: 123
 > ```
 
-- items with their name in uppercase (i.e. name only containing [A-Z0-9_] characters) are considered as final, and can't be overridden.
+### Final items
+
+Items with their name in uppercase (i.e. name only containing [A-Z0-9_] characters) are considered as final, and can't be overridden.
+
 > Example of invalid override
 >
 > file1.yml:
@@ -130,4 +136,39 @@ Any project file can override a config item defined by another referenced projec
 >   - file1.yml
 > config:
 >   MY_CONST1: bar
+> ```
+
+### Merged values
+
+Depending on value type, some config item values can be merged when overridden:
+- when overriding an array, array new values are appended to the old ones (instead of simple replacing them)
+- when overriding an object, the new and old objects are merged (i.e. existing keys will be replaced, others will be added)
+- when overriding any other type, value is simply replaced
+
+> Example of array/object override
+>
+> file1.yml:
+> ```
+> config:
+>   someList: [1,2]
+>   someDict:
+>     abc: 1
+>     def: 2
+> ```
+> 
+> file2.yml:
+> ```
+> refs:
+>   - file1.yml
+> config:
+>   someList: [3,4]
+>   someDict:
+>     abc: 3
+>     ghi: 4
+> ```
+> 
+> Resulting config values:
+> ```
+> $ nmk -p file2.yml --print someList --print someDict -q
+> { "someList": [1, 2, 3, 4], "someDict": { "abc": 3, "def": 2, "ghi": 4 } }
 > ```
