@@ -109,3 +109,26 @@ It is configured using the **`-p, --project`** option, and can be either a local
 Default project file is **`nmk.yml`** (relative to current working directory).
 
 Project file is a [YAML](https://yaml.org/) file, and has to conform with [this format](Project-file-format).
+
+***
+
+# Config
+
+Configuration is handled through the **`config`** node of project files.
+
+## Extra configuration
+
+In addition to project files content, extra configuration can be provided through the **`--config`** option. This option value must be a valid json object, allowing to either:
+- define additional config items
+- override config items from project files
+
+Note that the **`--config`** option contributed configuration is applied __after__ the whole project file model has been loaded.
+
+## Print configuration
+
+The **`--print`** option can be used to dump any configuration item value, after the project file model has been loaded (and after the **`--config`** option has been applied, if any). This dump will be displayed as a json object (each **`--print`** option value being a key of the object).
+
+> **Notes:**
+> - once the dump is displayed, **`nmk`** will exit (the build phase is completely skipped).
+> - if **`-q | --quiet`** option is used, only the json object will be displayed (without logging prefix), ready to be processed by any scripting logic (e.g. **`jq`** or others)
+
