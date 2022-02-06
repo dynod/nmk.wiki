@@ -5,6 +5,8 @@ Project files for **`nmk`** are [YAML](https://yaml.org/) files, and have to con
 Project files don't embed any version at the moment, since there is only one file format version.
 Versioning may be introduced in the future if needed.
 
+***
+
 # References
 
 Project files can reference any other project file. This allows to break down the build definition into a very modular layout, by mixing local project tasks with remote "plug-ins" providing reusable tasks.
@@ -82,4 +84,35 @@ Note that the **`refs`** array order is meaningless regarding repositories defin
 >     - workspaceRepo:
 >         remote: https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/shared
 >         local: ../../shared
-```
+> ```
+
+***
+
+# Configuration
+
+Project files can define a set of configuration items, used to tune the build behavior.
+
+Configuration is defined as an object value for **`config`** top-level project property. Values can be any string, integer, boolean, array or object value.
+
+## Overriding items
+
+Any project file can override a config item defined by another referenced project file, with following restrictions:
+
+- when overriding an item, the value type can't change (e.g. a string item must be overridden by a string value)
+> Example of invalid override
+>
+> file1.yml:
+> ```
+> config:
+>   someItem: my value
+> ```
+> 
+> file2.yml:
+> ```
+> refs:
+>   - file1.yml
+> config:
+>   someItem: 123
+> ```
+
+- items with their name in uppercase (i.e. name only containing [A-Z0-9_] characters) are considered as final, and can't be overridden.
