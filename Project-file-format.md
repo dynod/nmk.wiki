@@ -185,6 +185,33 @@ Instead of providing a static value, a config item can define a resolver, which 
 
 Resolvers are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**). Referenced class must inherit from the [NmkConfigResolver](https://github.com/dynod/nmk/blob/main/src/nmk/model/resolver.py) class from the **`nmk`** API.
 
+## Config reference in strings
+
+When building a string as a value of a config item, other config items can be referenced as variables, using the **`${name}`** syntax. When the value is resolved, the config item name will be replaced by its value.
+
+Special cases:
+* if the resolved config value is itself a string referencing another config item, the resolution will be recursive (until everything is resolved)
+* if the resolved config value is an object, it is possible to reference this object keys using a the **`${name.key}`** syntax (and so on if the newly resolved value is itself an object)
+
+> Example
+>
+> file.yml:
+> ```
+> config:
+>   someConfig: ${someString}/${someDict.abc.def}
+>   someString: --${someOtherString}--
+>   someOtherString: foo
+>   someDict:
+>     abc:
+>       def: 123
+> ```
+> 
+> Resulting config values:
+> ```
+> $ nmk -p file.yml --print someConfig -q
+> { "someConfig": "--foo--/123" }
+> ```
+
 ## Built-on config items
 
 Following items are built-in and contributed by **`nmk`** itself:
