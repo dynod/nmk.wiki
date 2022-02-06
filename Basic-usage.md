@@ -4,8 +4,7 @@ Use **`nmk -h`** to get live help about these options in the terminal.
 
 ```
 user@host:~$ nmk -h
-$ nmk -h
-usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-c C] [--no-cache] [-p P] [task [task ...]]
+usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-r R] [--no-cache] [-p P] [--config JSON] [--print K] [task [task ...]]
 
 Next-gen make-like build system
 
@@ -20,15 +19,19 @@ logging options:
   -q, --quiet        quiet mode (only warning/error messages)
   --info             default mode
   -v, --verbose      verbose mode (all messages, including debug ones)
-  --log-file L       write logs to L (default: {cache}/nmk.log)
+  --log-file L       write logs to L (default: {ROOTDIR}/.nmk/nmk.log)
   --no-logs          disable logging
 
-cache options:
-  -c C, --cache C    cache folder (default: .nmk)
+root folder options:
+  -r R, --root R     root folder (default: virtual env parent)
   --no-cache         clear cache before resolving references
 
 project options:
   -p P, --project P  project file (default: nmk.yml)
+
+config options:
+  --config JSON      contribute to config from json fragment
+  --print K          print required config item(s) and exit
 ```
 
 ***
@@ -43,7 +46,7 @@ project options:
 
 ## File
 In addition to the displayed ones, logs are persisted in a file, configured with **`--log-file`** option.
-Default log file is **`{cache}/nmk.log`** (**`{cache}`** being the cache folder -- see below).
+Default log file is **`{ROOTDIR}/.nmk/nmk.log`** (**`{ROOTDIR}`** being the root folder -- see below).
 
 The log file is logging all levels (including debug one), whatever is the chosen level for stdout display (see above).
 It uses a rotating mechanism, to start a new log file as soon as a given size (1MB) is reached. Up to 5 backup log files are
@@ -83,17 +86,17 @@ Example:
 
 ***
 
-# Cache
+# Root folder
 
-## Folder
-The **`nmk`** cache folder is used to store logs, and temporary files to speed up following builds.
+## Defining the root folder
+The **`nmk`** root folder is by default located as the parent of the currently activated Python virtualenv (i.e. the one containing the currently running version of **`nmk`**). Relatively to this root folder, **`nmk`** will setup a cache folder (called **`.nmk`**) used to store logs, and temporary files to speed up following builds.
 
-It can be configured using the **`-c, --cache`** option.
+This default location for the root folder has been chosen to allow multiple sub-projects to share the same Python virtualenv and cache folders.
 
-Default cache folder is **`.nmk`** (relative to current working directory).
+The root folder can also be configured to a custom location using the **`-r, --root`** option.
 
-## Clear
-When using **`--no-cache`** option, the cache folder is cleared before running the build.
+## Clear cache
+When using **`--no-cache`** option, the cache folder (see above) is cleared before running the build.
 
 ***
 
