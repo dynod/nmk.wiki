@@ -172,3 +172,30 @@ Depending on value type, some config item values can be merged when overridden:
 > $ nmk -p file2.yml --print someList --print someDict -q
 > { "someList": [1, 2, 3, 4], "someDict": { "abc": 3, "def": 2, "ghi": 4 } }
 > ```
+
+## Dynamic config items, using resolvers
+
+Instead of providing a static value, a config item can define a resolver, which is a Python class responsible to dynamically compute the config item value. Specifying a resolver is done by declaring the config item as an object, and set the **`__resolver__`** property.
+> Example of resolver definition
+> ```
+> config:
+>   myDynamicItem:
+>     __resolver__: mymodule.MyResolver
+> ```
+
+Resolvers are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**).
+
+*** 
+
+# Contributing to python path
+
+For elements referencing a Python class (config items, build tasks), the referenced module is expected to be found on the Python path of the running **`nmk`** instance. If the referenced module is not installed in this instance virtualenv but in a local file, it is possible to dynamically contribute to the Python path by adding value(s) to the **`pythonPath`** config array item. Contributed values should be relative to the current project file parent directory using the **`BASEDIR`** built-in config.
+
+> Example of resolver definition
+> ```
+> config:
+>   pythonPath:
+>     - ${BASEDIR}/src  # src sub-folder (relative to this file) contains a mymodule.py file defining the MyResolver class
+>   myDynamicItem:
+>     __resolver__: mymodule.MyResolver
+> ```
