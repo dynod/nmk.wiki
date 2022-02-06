@@ -185,6 +185,15 @@ Instead of providing a static value, a config item can define a resolver, which 
 
 Resolvers are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**). Referenced class must inherit from the [NmkConfigResolver](https://github.com/dynod/nmk/blob/main/src/nmk/model/resolver.py) class from the **`nmk`** API.
 
+## Built-on config items
+
+Following items are built-in and contributed by **`nmk`** itself:
+- **`pythonPath`** (array): list of Python path contributions (see below)
+- **`ROOTDIR`** (Path): path to the **`nmk`** root directory
+- **`PROJECTDIR`** (Path): path to the parent directory of the entry project file (the one specified as main **`nmk`** input for the current build)
+- **`ENV`** (object): current **`nmk`** process environment variables
+- **`BASEDIR`** (string): path to the parent directory of the currently processed project file
+
 *** 
 
 # Contributing to python path
