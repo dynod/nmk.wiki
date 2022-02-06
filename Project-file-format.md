@@ -183,7 +183,7 @@ Instead of providing a static value, a config item can define a resolver, which 
 >     __resolver__: mymodule.MyResolver
 > ```
 
-Resolvers are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**).
+Resolvers are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**). Referenced class must inherit from the [NmkConfigResolver](https://github.com/dynod/nmk/blob/main/src/nmk/model/resolver.py) class from the **`nmk`** API.
 
 *** 
 
