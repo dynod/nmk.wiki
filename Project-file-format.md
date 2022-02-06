@@ -116,3 +116,18 @@ Any project file can override a config item defined by another referenced projec
 > ```
 
 - items with their name in uppercase (i.e. name only containing [A-Z0-9_] characters) are considered as final, and can't be overridden.
+> Example of invalid override
+>
+> file1.yml:
+> ```
+> config:
+>   MY_CONST1: foo
+> ```
+> 
+> file2.yml:
+> ```
+> refs:
+>   - file1.yml
+> config:
+>   MY_CONST1: bar
+> ```
