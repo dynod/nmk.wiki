@@ -214,12 +214,15 @@ Special cases:
 
 ## Built-on config items
 
-Following items are built-in and contributed by **`nmk`** itself:
-- **`pythonPath`** (array): list of Python path contributions (see below)
-- **`ROOTDIR`** (Path): path to the **`nmk`** root directory
-- **`PROJECTDIR`** (Path): path to the parent directory of the entry project file (the one specified as main **`nmk`** input for the current build)
-- **`ENV`** (object): current **`nmk`** process environment variables
-- **`BASEDIR`** (string): path to the parent directory of the currently processed project file
+Following items are built-in and contributed by **`nmk`** itself
+Name | Type | Description
+---- | ---- | -----------
+**`pythonPath`** | list | list of Python path contributions (see below)
+**`ROOTDIR`** | Path | path to the **`nmk`** root directory
+**`CACHEDIR`** | Path | path to the **`.nmk`** cache directory
+**`PROJECTDIR`** | Path | path to the parent directory of the entry project file (the one specified as main **`nmk`** input for the current build)
+**`ENV`** | dict | current **`nmk`** process environment variables
+**`BASEDIR`** | str | path to the parent directory of the currently processed project file
 
 *** 
 
