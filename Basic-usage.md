@@ -57,39 +57,40 @@ Logs can be completely disabled (both displayed and persisted ones) if the **`--
 
 ## Format
 In quiet/info mode, logs are displayed using this format:
-> **`<day> <time> (<level>) [<task>] <emoji> - <string>`**
+> **`<day> <time> (<level>) <logger>|[<task>] <emoji> - <string>`**
 
 Example:
 ```
-2022-02-15 18:21:16 (I) [nmk] ⏬ - Caching remote references...
-2022-02-15 18:21:16 (I) [nmk] 🏁 - Nothing to do
+2022-02-15 18:21:16 (I) nmk ⏬ - Caching remote references...
+2022-02-15 18:21:16 (I) nmk 🏁 - Nothing to do
 ```
 
 In verbose mode, logs are displayed with a bit mode details, using this format:
-> **`<day> <time>.<ms> (<level>) [<task>] <emoji> - <string> - <file>:<function>:<line>`**
+> **`<day> <time>.<ms> (<level>) <logger>|[<task>] <emoji> - <string> - <file>:<function>:<line>`**
 
 Example:
 ```
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - ----- nmk version 0.0.0.post26+g866a8b0 ----- - logs.py:logging_setup:62
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - called with args: Namespace(config=None, dry_run=False, log_file='{ROOTDIR}/.nmk/nmk.log', log_level=20, nmk_dir=PosixPath('/tmp/dev/nmk/.nmk'), no_cache=True, no_logs=False, print=None, project='github://dynod/nmk/main/src/tests/templates/remote_repo_ref_valid.yml', root=PosixPath('/tmp/dev/nmk'), tasks=[]) - logs.py:logging_setup:63
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - Cache cleared! - logs.py:logging_setup:65
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config pythonPath with value '[]' - model.py:add_config:41
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config BASEDIR with value '' - model.py:add_config:41
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config ROOTDIR with value '/tmp/dev/nmk' - model.py:add_config:41
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config CACHEDIR with value '/tmp/dev/nmk/.nmk' - model.py:add_config:41
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config PROJECTDIR with value '' - model.py:add_config:41
-2022-02-15 18:21:16.066 (D) [nmk] 🐛 - New static config ENV with value '{...}' - model.py:add_config:41
-2022-02-15 18:21:16.067 (I) [nmk] ⏬ - Caching remote references... - cache.py:download_file:30
-2022-02-15 18:21:16.068 (D) [urllib3.connectionpool] Starting new HTTPS connection (1): github.com:443 - connectionpool.py:_new_conn:1001
-2022-02-15 18:21:16.272 (D) [urllib3.connectionpool] https://github.com:443 "GET /dynod/nmk/archive/refs/heads/main.zip HTTP/1.1" 302 123 - connectionpool.py:_make_request:456
-2022-02-15 18:21:16.275 (D) [urllib3.connectionpool] Starting new HTTPS connection (1): codeload.github.com:443 - connectionpool.py:_new_conn:1001
-2022-02-15 18:21:16.508 (D) [urllib3.connectionpool] https://codeload.github.com:443 "GET /dynod/nmk/zip/refs/heads/main HTTP/1.1" 200 None - connectionpool.py:_make_request:456
-2022-02-15 18:21:16.557 (D) [nmk] 🐛 - PROJECTDIR updated to /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates - files.py:__init__:84
-2022-02-15 18:21:16.557 (D) [nmk] 🐛 - Loading model from /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates/remote_repo_ref_valid.yml - files.py:__init__:96
-2022-02-15 18:21:16.558 (D) [nmk] 🐛 - Loading model schema from /tmp/dev/nmk/venv/lib/python3.8/site-packages/nmk/model/model.yml - files.py:load_schema:64
-2022-02-15 18:21:16.573 (D) [nmk] 🐛 - Loading model from /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates/simplest.yml - files.py:__init__:96
-2022-02-15 18:21:16.580 (D) [nmk] 🐛 - 0 built tasks - build.py:build:66
-2022-02-15 18:21:16.580 (I) [nmk] 🏁 - Nothing to do - __main__.py:nmk:32
+2022-02-16 08:02:06.641 (D) nmk 🐛 - ----- nmk version 0.0.0.post27+gb055fcc ----- - logs.py:logging_setup:62
+2022-02-16 08:02:06.641 (D) nmk 🐛 - called with args: Namespace(config=None, dry_run=False, log_file='{ROOTDIR}/.nmk/nmk.log', log_level=20, nmk_dir=PosixPath('/tmp/dev/nmk/.nmk'), no_cache=True, no_logs=False, print=None, project='github://dynod/nmk/main/src/tests/templates/remote_repo_ref_valid.yml', root=PosixPath('/tmp/dev/nmk'), tasks=[]) - logs.py:logging_setup:63
+2022-02-16 08:02:06.642 (D) nmk 🐛 - Cache cleared! - logs.py:logging_setup:65
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config pythonPath with value '[]' - model.py:add_config:41
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config BASEDIR with value '' - model.py:add_config:41
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config ROOTDIR with value '/tmp/dev/nmk' - model.py:add_config:41
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config CACHEDIR with value '/tmp/dev/nmk/.nmk' - model.py:add_config:41
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config PROJECTDIR with value '' - model.py:add_config:41
+2022-02-16 08:02:06.642 (D) nmk 🐛 - New static config ENV with value '{...}' - model.py:add_config:41
+2022-02-16 08:02:06.642 (I) nmk ⏬ - Caching remote references... - cache.py:download_file:30
+2022-02-16 08:02:06.644 (D) urllib3.connectionpool Starting new HTTPS connection (1): github.com:443 - connectionpool.py:_new_conn:1001
+2022-02-16 08:02:06.857 (D) urllib3.connectionpool https://github.com:443 "GET /dynod/nmk/archive/refs/heads/main.zip HTTP/1.1" 302 123 - connectionpool.py:_make_request:456
+2022-02-16 08:02:06.859 (D) urllib3.connectionpool Starting new HTTPS connection (1): codeload.github.com:443 - connectionpool.py:_new_conn:1001
+2022-02-16 08:02:07.082 (D) urllib3.connectionpool https://codeload.github.com:443 "GET /dynod/nmk/zip/refs/heads/main HTTP/1.1" 200 None - connectionpool.py:_make_request:456
+2022-02-16 08:02:07.128 (D) nmk 🐛 - PROJECTDIR updated to /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates - files.py:__init__:84
+2022-02-16 08:02:07.128 (D) nmk 🐛 - Loading model from /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates/remote_repo_ref_valid.yml - files.py:__init__:96
+2022-02-16 08:02:07.129 (D) nmk 🐛 - Loading model schema from /tmp/dev/nmk/venv/lib/python3.8/site-packages/nmk/model/model.yml - files.py:load_schema:64
+2022-02-16 08:02:07.144 (D) nmk 🐛 - Loading model from /tmp/dev/nmk/.nmk/cache/b38e130bed1f28a29781827a5548ac2bdb981eaf/nmk-main/src/tests/templates/simplest.yml - files.py:__init__:96
+2022-02-16 08:02:07.151 (D) nmk 🐛 - 0 built tasks - build.py:build:66
+2022-02-16 08:02:07.151 (I) nmk 🏁 - Nothing to do - __main__.py:nmk:32
+
 ```
 
 ***
