@@ -3,8 +3,8 @@ This page describes basic **`nmk`** usage and the supported command line options
 Use **`nmk -h`** to get live help about these options in the terminal.
 
 ```
-user@host:~$ nmk -h
-usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-r R] [--no-cache] [-p P] [--config JSON] [--print K] [task [task ...]]
+user@host:~$ $ nmk -h
+usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-r R] [--no-cache] [-p P] [--config JSON|K=V] [--print K] [--dry-run] [--force] [task [task ...]]
 
 Next-gen make-like build system
 
@@ -30,8 +30,12 @@ project options:
   -p P, --project P  project file (default: nmk.yml)
 
 config options:
-  --config JSON      contribute to config from json fragment
+  --config JSON|K=V  contribute or override config item(s)
   --print K          print required config item(s) and exit
+
+build options:
+  --dry-run          list tasks to be executed and exit
+  --force, -f        force tasks rebuild
 ```
 
 ***
@@ -127,11 +131,11 @@ Configuration is handled through the **`config`** node of project files.
 
 ## Extra configuration
 
-In addition to project files content, extra configuration can be provided through the **`--config`** option. This option value must be a valid json object, allowing to either:
-- define additional config items
-- override config items from project files
+In addition to project files content, extra configuration can be provided through the **`--config`** option. This option allows to define additional config items, or override config items from project files. The option value must be either:
+- a valid json object
+- or a K=V string, allowing to configure a K item with V string value (only string value allowed, other types shall be contributed through JSON format)
 
-Note that the **`--config`** option contributed configuration is applied __after__ the whole project file model has been loaded.
+Note that the **`--config`** options contributed configuration is applied __after__ the whole project file model has been loaded.
 
 ## Print configuration
 
