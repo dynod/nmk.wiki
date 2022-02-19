@@ -246,6 +246,10 @@ The **`emoji`** property identifies an emoji used to decorate the task logs. It 
 
 It will be displayed by **`nmk`** when the tasks is triggered.
 
+## Silent
+
+The **`silent`** property is a boolean flag indicating if task description shall be logged on INFO level (if True; default) or on DEBUG one (if False) when the task is triggered. This is typically convenient for tasks that always need to be triggered, without always updating their output.
+
 *** 
 
 # Contributing to python path
