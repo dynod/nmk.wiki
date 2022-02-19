@@ -238,6 +238,13 @@ Tasks are defined as an object value for **`tasks`** top-level project property.
 
 The **`description`** property gives a short indication of what the task is doing. It will be displayed by **`nmk`** when the tasks is triggered.
 
+## Emoji
+
+The **`emoji`** property identifies an emoji used to decorate the task logs. It can be either:
+- an emoji name (**`nmk`** uses the python [rich](https://github.com/Textualize/rich) library for rendering. See available [emoji codes](https://github.com/Textualize/rich/blob/master/rich/_emoji_codes.py))
+- a rich [console markup](https://rich.readthedocs.io/en/latest/markup.html) string (typically allowing to concatenate several emojis)
+
+It will be displayed by **`nmk`** when the tasks is triggered.
 
 *** 
 
