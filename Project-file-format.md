@@ -267,6 +267,7 @@ Inputs and outputs are referencing paths, and are processed by **`nmk`** when th
 - otherwise (i.e. the task has both inputs and outputs):
   - all the task inputs __must__ exist
   - the task will be triggered only if the most recent input has been modified __after__ the oldest output
+  - note that as soon as a given task has inputs, all the project files (i.e. the content of the **`PROJECTFILES`** config item) will be also considered as inputs when computing this update check (assuming that any project file update shall trigger all tasks rebuild)
 
 *** 
 
