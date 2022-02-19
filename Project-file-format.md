@@ -269,6 +269,15 @@ Inputs and outputs are referencing paths, and are processed by **`nmk`** when th
   - the task will be triggered only if the most recent input has been modified __after__ the oldest output
   - note that as soon as a given task has inputs, all the project files (i.e. the content of the **`PROJECTFILES`** config item) will be also considered as inputs when computing this update check (assuming that any project file update shall trigger all tasks rebuild)
 
+## Dependencies
+
+Dependency relationships between tasks are handled using the following properties:
+- the **`deps`** property allow to reference tasks to be considered as dependencies of it
+- the **`appendToDeps`** property allow to register this task as an additional dependency of the referenced task (the dependency is added at the end of the current dependencies list)
+- the **`prependToDeps`** property allow to register this task as an additional dependency of the referenced task (the dependency is added at the beginning of the current dependencies list)
+
+When **`nmk`** computes the tasks to be built (starting from either the default one, or the command line specified ones), it will resolve the dependencies to make sure that any task is always triggered after all of its dependencies.
+
 *** 
 
 # Contributing to python path
