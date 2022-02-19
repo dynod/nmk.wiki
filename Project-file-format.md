@@ -278,6 +278,14 @@ Dependency relationships between tasks are handled using the following propertie
 
 When **`nmk`** computes the tasks to be built (starting from either the default one, or the command line specified ones), it will resolve the dependencies to make sure that any task is always triggered after all of its dependencies.
 
+## Builder
+
+A given task implementation is delegated to a builder python class, specified through the **`builder`** property. Builders are always referenced using a fully qualified name (i.e. **`<Python module>.<class name>`**). Referenced class must inherit from the [NmkTaskBuilder](https://github.com/dynod/nmk/blob/main/src/nmk/model/builder.py) class from the **`nmk`** API.
+
+The **`build`** method of the builder will be invoked if **`nmk`** decides to trigger the task (see above). This method can take input parameters, specified by the task **`params`** property (which is an object defining these parameters by keywords). These parameters can also reference configuration items (using the **`${item}`** syntax).
+
+Note that a task may not define a builder. In that case it will never be "triggered" (nothing to do), and is typically used to group other tasks in its dependencies (being a kind of "meta-task").
+
 *** 
 
 # Contributing to python path
