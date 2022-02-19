@@ -145,3 +145,18 @@ The **`--print`** option can be used to dump any configuration item value, after
 > - once the dump is displayed, **`nmk`** will exit (the build phase is completely skipped).
 > - if **`-q | --quiet`** option is used, only the json object will be displayed (without logging prefix), ready to be processed by any scripting logic (e.g. **`jq`** or others)
 
+
+***
+# Tasks and build
+
+## Tasks
+
+**`nmk`** will build tasks from names provided as positional arguments on the command line. If no task name is provided, the default task will be built instead.
+
+## Dry run
+
+If the **`--dry-run`** option is used, **`nmk`** will only print the sequence of tasks descriptions that would be triggered in the current configuration and for the provided arguments, without building anything.
+
+## Force
+
+If the **`--force`** option is used, there are no "outputs vs inputs" checks ans all tasks are forced to be rebuilt.
