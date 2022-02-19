@@ -225,6 +225,20 @@ Name | Type | Description
 **`ENV`** | dict | current **`nmk`** process environment variables
 **`BASEDIR`** | str | path to the parent directory of the currently processed project file
 
+
+***
+
+# Tasks
+
+Tasks are the executable elements triggered by **`nmk`** when running the build, ordered by dependencies relationships.
+
+Tasks are defined as an object value for **`tasks`** top-level project property. Keys are the task names, and values are objects holding the different tasks properties.
+
+## Description
+
+The **`description`** property gives a short indication of what the task is doing. It will be displayed by **`nmk`** when the tasks is triggered.
+
+
 *** 
 
 # Contributing to python path
