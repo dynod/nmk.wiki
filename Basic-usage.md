@@ -135,7 +135,9 @@ In addition to project files content, extra configuration can be provided throug
 - a valid json object
 - or a K=V string, allowing to configure a K item with V string value (only string value allowed, other types shall be contributed through JSON format)
 
-Note that the **`--config`** options contributed configuration is applied __after__ the whole project file model has been loaded.
+> **Notes:**
+> - the **`--config`** options contributed configuration is applied __after__ the whole project file model has been loaded.
+> - on Linux, completion is provided for config item names (including only non-final ones)
 
 ## Print configuration
 
@@ -144,6 +146,7 @@ The **`--print`** option can be used to dump any configuration item value, after
 > **Notes:**
 > - once the dump is displayed, **`nmk`** will exit (the build phase is completely skipped).
 > - if **`-q | --quiet`** option is used, only the json object will be displayed (without logging prefix), ready to be processed by any scripting logic (e.g. **`jq`** or others)
+> - on Linux, completion is provided for config item names
 
 
 ***
@@ -152,6 +155,8 @@ The **`--print`** option can be used to dump any configuration item value, after
 ## Tasks
 
 **`nmk`** will build tasks from names provided as positional arguments on the command line. If no task name is provided, the default task will be built instead.
+
+On Linux, completion is provided for tasks names on the command line.
 
 ## Dry run
 
