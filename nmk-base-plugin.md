@@ -1,0 +1,1 @@
+This page list the contributed items by the **`nmk-base`** plugin.
