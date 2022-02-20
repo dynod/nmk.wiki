@@ -42,3 +42,60 @@ It depends on the **`build`** task.
 ### clean
 
 The **`clean`** task will simply remove the **`outputDir`** folder and its entire content (see above).
+
+> Usage example:
+> ```
+> $ nmk clean
+> 2022-02-20 14:37:54 (I) [clean] 🧹 - Clean build output
+> 2022-02-20 14:37:54 (I) nmk 🏁 - Done
+> ```
+
+## Helper tasks
+
+### version
+
+The **`version`** task will list the versions of **`nmk`** itself, plus all plugin versions contributed to **`nmkPluginsVersions`** object.
+
+> Example:
+> ```
+> $ nmk version
+> 2022-02-20 14:37:02 (I) [version] 🏷  - Display used nmk + plugins versions
+> 2022-02-20 14:37:02 (I) [version] 🏷  -  👉 nmk: 0.0.0.post37+gf907587
+> 2022-02-20 14:37:02 (I) [version] 🏷  -  👉 base: 1.0.0
+> 2022-02-20 14:37:02 (I) nmk 🏁 - Done
+> ```
+
+### help
+
+The **`help`** task will list the help page URL of **`nmk`** itself, plus all plugin pages URLs contributed to **`nmkPluginsDocs`** object.
+
+> Example:
+> ```
+> $ nmk help
+> 2022-02-20 14:42:24 (I) [help] 🆘 - Display online help links
+> 2022-02-20 14:42:24 (I) [help] 🆘 -  👉 nmk: https://github.com/dynod/nmk/wiki
+> 2022-02-20 14:42:24 (I) [help] 🆘 -  👉 base: https://github.com/dynod/nmk/wiki/nmk-base-plugin
+> 2022-02-20 14:42:24 (I) nmk 🏁 - Done
+> ```
+
+### tasks
+
+The **`tasks`** task will list all the known tasks for the built project.
+
+> Example:
+> ```
+> $ nmk tasks
+> 2022-02-20 14:43:18 (I) [tasks] 🗃 - List all available tasks
+> 2022-02-20 14:43:18 (I) [tasks] 🧹 -  👉 clean: Clean build output
+> 2022-02-20 14:43:18 (I) [tasks] 🛫 -  👉 setup: Setup project configuration
+> 2022-02-20 14:43:18 (I) [tasks] 🛠 -  👉 build: Build project artifacts
+> 2022-02-20 14:43:18 (I) [tasks] 🤞 -  👉 tests: Run automated tests
+> 2022-02-20 14:43:18 (I) [tasks] 🚀 -  👉 loadme: Generate "loadme" scripts
+> 2022-02-20 14:43:18 (I) [tasks] 🏷 -  👉 version: Display used nmk + plugins versions
+> 2022-02-20 14:43:18 (I) [tasks] 🆘 -  👉 help: Display online help links
+> 2022-02-20 14:43:18 (I) [tasks] 🗃 -  👉 tasks: List all available tasks
+> 
+> ...
+> 
+> 2022-02-20 14:42:24 (I) nmk 🏁 - Done
+> ```
