@@ -3,5 +3,7 @@
 * shareable/reusable/factorized build logic between projects
 
 Documentation pages:
-* [Basic usage and command line options](Basic-usage)
-* [Project file format](Project-file-format)
+* [**Basic usage and command line options**](Basic-usage)
+* [**Project file format**](Project-file-format)
+* **Plugins:**
+  * [**nmk-base**](nmk-base-plugin)
