@@ -36,3 +36,9 @@ It depends on the **`setup`** task.
 The **`tests`** task shall be used to perform all automated testing operations on generated software.
 
 It depends on the **`build`** task.
+
+## Cleaning tasks
+
+### clean
+
+The **`clean`** task will simply remove the **`outputDir`** folder and its entire content (see above).
