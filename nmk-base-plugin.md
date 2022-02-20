@@ -99,3 +99,20 @@ The **`tasks`** task will list all the known tasks for the built project.
 > 
 > 2022-02-20 14:42:24 (I) nmk 🏁 - Done
 > ```
+
+## Setup tasks
+
+All the following tasks are declared as **`setup`** task dependencies.
+
+### loadme
+
+The **`loadme`** task generates "loadme" scripts, aiming to be persisted in project repository, and allowing to:
+* create a local python venv where **`nmk`** (and all python dependencies of the project) will be installed
+* enable this venv
+
+This task can handle several scripts (for different OS; Linux (bash) and Windows are supported by default), by defining the different configuration item lists below:
+* **`loadMeTargets`**: list of target scrips to be generated
+* **`loadMeTemplates`**: list of source script templates
+* **`loadMeVenvPython`**: list of python commands to be used in script to create the venv
+
+The task build will zip these lists together to generate the scripts. This supposes that all the lists have the same elements count. If a list is shorter, extra elements in the other lists will be simply ignored.
