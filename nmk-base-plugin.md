@@ -13,6 +13,8 @@ Here are the configuration items defined by the **`nmk-base`** plugin.
 | loadMeTemplates    | List[str] | ["${BASEDIR}/templates/loadme.sh", "${BASEDIR}/templates/loadme.bat"] | Templates used by **`loadme`** task to generate load scripts |
 | loadMeVenvPython   | List[str] | ["python3", "python"] | Python commands to be called by load scripts when creating venv |
 | loadMeSysDeps      | Dict[str,Dict[str,str]] |         | Dict of required system dependencies (commands) to be handled by load scripts |
+| gitVersion         | str       |    | Version read from git for the current project, using **`git describe --tags --dirty`** command |
+| gitVersionStamp    | str       |    | Get version stamp file, updated each time **`gitVersion`** value changes |
 
 
 ***
@@ -131,3 +133,7 @@ The generated script will also verify system dependencies before creating the py
 >         python:
 >             url: https://www.python.org/downloads/  # Will display this URL on Windows, if "python" command is missing
 > ```
+
+### gitVersion
+
+This task is used to update the **`gitVersionStamp`** file, each time the **`gitVersion`** value is updated (new commit, new tag...)
