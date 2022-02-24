@@ -168,3 +168,7 @@ It is triggered only if:
 
 This task updates the Python venv from the expected requirements, as soon as they are updated. It also generate a dump of all installed packages (also using the pip requirements.txt format); this dump can be used to compare builds, and/or to restore a previous build exact venv environment (from troubleshooting or others...)
 
+
+### out
+
+This task simply silently creates the **`${outputDir}`** folder. All tasks aiming to create files in this folder should reference this task.
