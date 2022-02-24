@@ -15,6 +15,14 @@ Here are the configuration items defined by the **`nmk-base`** plugin.
 | loadMeSysDeps      | Dict[str,Dict[str,str]] |         | Dict of required system dependencies (commands) to be handled by load scripts |
 | gitVersion         | str       |    | Version read from git for the current project, using **`git describe --tags --dirty`** command |
 | gitVersionStamp    | str       |    | Get version stamp file, updated each time **`gitVersion`** value changes |
+| venvPkgDeps        | List[str] |    | List of python packages references to be installed in python venv (using pip syntax) |
+| venvArchiveDeps    | List[str] |    | List of local python module archive paths to be installed in python venv |
+| venvFileDeps       | List[str] |    | List of pip requirement files to be installed in python venv |
+| venvName           | str       | "venv" | Name of the python venv folder |
+| venvRequirements   | str       | "requirements.txt" | Name of the generated merged requirements file for python venv (relative to **`${PROJECTDIR}`**) |
+| venvState          | str       | "${outputDir}/requirements.txt" | Name of the generated requirements file, containing a dump off all installed package versions in python venv |
+| venvPipArgs        | str       |    | Extra arguments for **`pip install`** commands (typically to point to extra/internal repositories) |
+| venvRequirementsTemplate | str | "${BASEDIR}/templates/requirements.txt" | Template used to generate merged requirements file |
 
 
 ***
@@ -52,6 +60,12 @@ The **`clean`** task will simply remove the **`outputDir`** folder and its entir
 > 2022-02-20 14:37:54 (I) [clean] 🧹 - Clean build output
 > 2022-02-20 14:37:54 (I) nmk 🏁 - Done
 > ```
+
+### git.clean
+
+The **`git.clean`** task will use git to clean the project folder, i.e. by removing all git ignored files.
+
+**Warning:** this will remove (at least) both the **`venv`** and **`.nmk`** folders. Consequently, the build will immediately stop after this task, ignoring other tasks eventually specified on the command line. After this task is executed, the "loadme" script will have to be used again to setup the project and reinstall **`nmk`**
 
 ## Helper tasks
 
@@ -134,6 +148,23 @@ The generated script will also verify system dependencies before creating the py
 >             url: https://www.python.org/downloads/  # Will display this URL on Windows, if "python" command is missing
 > ```
 
-### gitVersion
+### git.version
 
 This task is used to update the **`gitVersionStamp`** file, each time the **`gitVersion`** value is updated (new commit, new tag...)
+
+### py.req
+
+This task merges all Python venv requirements in one single generated file. This file is used:
+* by "loadme" scripts to bootstrap the project just after the clone
+* by **`py.venv`** to update the venv when requirements change during the project lifecycle
+
+It is triggered only if:
+* one of referenced requirement files (from **`venvFileDeps`** config list) is updated
+* one of referenced archive files (from **`venvArchiveDeps`** config list) is updated
+* the requirements template (from **`venvRequirementsTemplate`** config list) is updated
+* project files are updated
+
+### py.venv
+
+This task updates the Python venv from the expected requirements, as soon as they are updated. It also generate a dump of all installed packages (also using the pip requirements.txt format); this dump can be used to compare builds, and/or to restore a previous build exact venv environment (from troubleshooting or others...)
+
