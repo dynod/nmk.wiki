@@ -156,6 +156,10 @@ The generated script will also verify system dependencies before creating the py
 
 This task is used to update the **`gitVersionStamp`** file, each time the **`gitVersion`** value is updated (new commit, new tag...)
 
+### git.ignore
+
+This task is used to update the **`gitIgnore`** file with a fragment generated from the list of ignored files configured in **`gitIgnoredFiles`** item. Project-relative paths are automatically made relative to project root. Non project-relative absolute paths are ignored when generating the fragment.
+
 ### py.req
 
 This task merges all Python venv requirements in one single generated file. This file is used:
