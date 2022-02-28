@@ -286,6 +286,23 @@ The **`build`** method of the builder will be invoked if **`nmk`** decides to tr
 
 Note that a task may not define a builder. In that case it will never be "triggered" (nothing to do), and is typically used to group other tasks in its dependencies (being a kind of "meta-task").
 
+## Conditions
+
+Task trigger can be conditioned using the value of some configuration items:
+* when the task declares a config item reference in its **`if`** property, the task will be triggered only if the config item value is "set"
+* when the task declares a config item reference in its **`unless`** property, the task will be triggered unless the config item value is "set"
+
+A config item value is considered as "set" depending on the config value type
+| **Type** | **Considered as "set" if** |
+| -------- | -------------------------- |
+| str      | Non empty, and different from "0" and "false" (case insensitive) |
+| int      | != 0 |
+| bool     | True |
+| list     | Non empty |
+| dict     | Non empty |
+
+Any other type will raise an error
+
 *** 
 
 # Contributing to python path
