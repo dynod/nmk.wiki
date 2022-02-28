@@ -3,3 +3,4 @@
 * [**Project file format**](Project-file-format)
 * **Plugins:**
   * [**nmk-base**](nmk-base-plugin)
+  * [**nmk-python**](nmk-python-plugin)
