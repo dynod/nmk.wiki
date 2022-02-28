@@ -15,6 +15,10 @@ Here are the configuration items defined by the **`nmk-base`** plugin.
 | loadMeSysDeps      | Dict[str,Dict[str,str]] |         | Dict of required system dependencies (commands) to be handled by load scripts |
 | gitVersion         | str       |    | Version read from git for the current project, using **`git describe --tags --dirty`** command |
 | gitVersionStamp    | str       |    | Get version stamp file, updated each time **`gitVersion`** value changes |
+| gitIgnoredFiles    | List[str] | ["${CACHEDIR}","${outputDir}","${venvName}"] | List of files/folders to be added when generating .gitignore file |
+| gitIgnore          | str       | "${PROJECTDIR}/.gitignore" | Target generated .gitignore file |
+| gitIgnoreStamp     | str       | "${outputDir}/.gitignore"  | Stamp file for generated .gitignore fragment |
+| gitIgnoreTemplate  | str       | ${BASEDIR}/templates/gitignore | Template used by **`git.ignore`** task to generate .gitignore fragment |
 | venvPkgDeps        | List[str] |    | List of python packages references to be installed in python venv (using pip syntax) |
 | venvArchiveDeps    | List[str] |    | List of local python module archive paths to be installed in python venv |
 | venvFileDeps       | List[str] |    | List of pip requirement files to be installed in python venv |
