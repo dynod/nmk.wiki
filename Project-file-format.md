@@ -265,7 +265,7 @@ Configuration items references (using the **`${item}`** syntax) can be used, typ
 Inputs and outputs are referencing paths, and are processed by **`nmk`** when the task is about to be triggered in the dependency chain:
 - if the task is missing inputs, outputs, or both, it will be systematically triggered
 - otherwise (i.e. the task has both inputs and outputs):
-  - all the task inputs __must__ exist
+  - all the task inputs __must__ exist (unless explicitly allowed by the builder class **`allow_missing_input`** method -- see [NmkTaskBuilder API](https://github.com/dynod/nmk/blob/main/src/nmk/model/builder.py))
   - the task will be triggered only if the most recent input has been modified __after__ the oldest output
   - note that as soon as a given task has inputs, all the project files (i.e. the content of the **`PROJECTFILES`** config item) will be also considered as inputs when computing this update check (assuming that any project file update shall trigger all tasks rebuild)
 
