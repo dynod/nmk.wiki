@@ -19,6 +19,10 @@ Here are the configuration items defined by the **`nmk-base`** plugin.
 | gitIgnore          | str       | "${PROJECTDIR}/.gitignore" | Target generated .gitignore file |
 | gitIgnoreStamp     | str       | "${outputDir}/.gitignore"  | Stamp file for generated .gitignore fragment |
 | gitIgnoreTemplate  | str       | ${BASEDIR}/templates/gitignore | Template used by **`git.ignore`** task to generate .gitignore fragment |
+| gitFileAttributes  | Dict[str,str]  | {"*.bat": "text eol=crlf"} | Dict of git attributes to be persisted in genarated .gitattributes fragment |
+| gitAttributes      | str       | "${PROJECTDIR}/.gitattributes" | Target generated .gitattributes file |
+| gitAttributesStamp     | str       | "${outputDir}/.gitattributes"  | Stamp file for generated .gitattributes fragment |
+| gitAttributesTemplate  | str       | ${BASEDIR}/templates/gitattributes | Template used by **`git.attributes`** task to generate .gitattributes fragment |
 | venvPkgDeps        | List[str] |    | List of python packages references to be installed in python venv (using pip syntax) |
 | venvArchiveDeps    | List[str] |    | List of local python module archive paths to be installed in python venv |
 | venvFileDeps       | List[str] |    | List of pip requirement files to be installed in python venv |
@@ -159,6 +163,10 @@ This task is used to update the **`gitVersionStamp`** file, each time the **`git
 ### git.ignore
 
 This task is used to update the **`gitIgnore`** file with a fragment generated from the list of ignored files configured in **`gitIgnoredFiles`** item. Project-relative paths are automatically made relative to project root. Non project-relative absolute paths are ignored when generating the fragment.
+
+### git.attributes
+
+This task is used to update the **`gitAttributes`** file with a fragment generated from the list of attributes configured in **`gitFileAttributes`** item.
 
 ### py.req
 
