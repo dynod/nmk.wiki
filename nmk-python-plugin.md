@@ -32,3 +32,5 @@ This task is used to update the **`pythonVersionStamp`** file, each time the **`
 ### py.setup
 
 This task generates both **`pythonSetupCfg`** file (from fragments listed in **`pythonSetupCfgFiles`**) and **`pythonSetupPy`** file (from **`pythonSetupPyTemplate`** template).
+
+Setup file fragments are processed as [Jinja templates](https://jinja.palletsprojects.com/), and can reference config items keywords that will be inserted in the generated setup file.
