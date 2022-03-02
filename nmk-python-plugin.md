@@ -42,3 +42,7 @@ Setup file fragments are processed as [Jinja templates](https://jinja.palletspro
 ### py.format
 
 This task will format the python source code using the [black](https://github.com/psf/black) tool.
+
+### py.sort
+
+This task will sort imports in python source code using the [isort](https://github.com/PyCQA/isort) tool.
