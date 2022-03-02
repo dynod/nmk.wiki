@@ -46,3 +46,7 @@ This task will format the python source code using the [black](https://github.co
 ### py.sort
 
 This task will sort imports in python source code using the [isort](https://github.com/PyCQA/isort) tool.
+
+### py.analyze
+
+This task will analyze the python source code using the [flake8](https://github.com/PyCQA/flake8) tool. The task will fail if there is at least one issue.
