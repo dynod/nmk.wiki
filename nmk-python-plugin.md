@@ -14,6 +14,8 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
 | pythonSetupCfgFiles | List[str] |  | List of python setup file fragments, to be merged in generated setup file |
 | pythonSetupPyTemplate | str  | "${BASEDIR}/templates/setup.py" | Template for python setup executable file to be generated |
+| pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
+| pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
 
 
 ***
@@ -34,3 +36,7 @@ This task is used to update the **`pythonVersionStamp`** file, each time the **`
 This task generates both **`pythonSetupCfg`** file (from fragments listed in **`pythonSetupCfgFiles`**) and **`pythonSetupPy`** file (from **`pythonSetupPyTemplate`** template).
 
 Setup file fragments are processed as [Jinja templates](https://jinja.palletsprojects.com/), and can reference config items keywords that will be inserted in the generated setup file.
+
+### py.format
+
+This task will format the python source code using the [black](https://github.com/psf/black) tool.
