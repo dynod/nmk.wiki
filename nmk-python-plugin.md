@@ -16,6 +16,8 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonSetupPyTemplate | str  | "${BASEDIR}/templates/setup.py" | Template for python setup executable file to be generated |
 | pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
 | pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
+| pythonIsortStamp   | str     | "${outputDir}/.isort" | Stamp file for last isort tool execution |
+| pythonAnalysisReport | str   | "${outputDir}/flake-report" | Output folder for generated flake8 report |
 
 
 ***
