@@ -6,8 +6,14 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 
 | **Name**           | **Type**  | **Default value** | **Usage** |
 | --------           | --------  | ----------------- | --------- |
-| pythonVersion         | str       |    | Version converted for python packaging (see https://www.python.org/dev/peps/pep-0440/) for the current project, from **`gitVersion`** value |
-| pythonVersionStamp    | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
+| pythonVersion      | str       |    | Version converted for python packaging (see https://www.python.org/dev/peps/pep-0440/) for the current project, from **`gitVersion`** value |
+| pythonVersionStamp | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
+| pythonSrcFolders   | List[str] | ["${PRODICTDIR}/src"] | List of folders containing python source files |
+| pythonSrcFiles     | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
+| pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
+| pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
+| pythonSetupCfgFiles | List[str] |  | List of python setup file fragments, to be merged in generated setup file |
+| pythonSetupPyTemplate | str  | "${BASEDIR}/templates/setup.py" | Template for python setup executable file to be generated |
 
 
 ***
@@ -17,6 +23,12 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 
 All the following tasks are declared as **`setup`** task dependencies.
 
+**Note:** these tasks are enabled only if python source files are found (i.e. **`pythonSrcFiles`** is not empty).
+
 ### py.version
 
 This task is used to update the **`pythonVersionStamp`** file, each time the **`gitVersion`** and **`pythonVersion`** values are updated.
+
+### py.setup
+
+This task generates both **`pythonSetupCfg`** file (from fragments listed in **`pythonSetupCfgFiles`**) and **`pythonSetupPy`** file (from **`pythonSetupPyTemplate`** template).
