@@ -10,6 +10,8 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonVersionStamp | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
 | pythonSrcFolders   | List[str] | ["${PROJECTDIR}/src"] | List of folders containing python source files |
 | pythonSrcFiles     | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
+| pythonTestSources  | str       | "${PROJECTDIR}/src/tests" | Root folder for python test files |
+| pythonTestFiles    | List[Path] |  | Dynamically resolved list of python test source files (by browsing **`pythonTestSources`** content) |
 | pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
 | pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
 | pythonSetupCfgFiles | List[str] |  | List of python setup file fragments, to be merged in generated setup file |
@@ -23,6 +25,12 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonDist         | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}.tar.gz" | Python source distribution artifact |
 | pythonWheel        | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}-py3-none-any.whl" | Python wheel artifact |
 | pythonPackageRequirements | List[str] | | List of python dependencies for the built python package (will also be installed in current venv) |
+| pythonCoverageHtmlReport | str | "${outputDir}/coverage-report" | Output folder for coverage report (HTML format) |
+| pythonCoverageXmlReport | str | "${outputDir}/coverage-report" | Output file for coverage report (XML format) |
+| pythonCoverageFile | str | "${outputDir}/.coverage" | Output data file for coverage |
+| pythonTestOutput | str | "${outputDir}/tests" | Output folder for python tests |
+| pytestExtraArgs | str | "--cov-fail-under=100" | Command line arguments for pytest |
+
 
 
 ***
@@ -69,3 +77,13 @@ This task will build both the python source distribution (**`pythonDist`**) and 
 ### py.install
 
 This task will install the built python wheel in the current venv.
+
+## Test tasks
+
+All the following tasks are declared as **`tests`** task dependencies.
+
+**Note:** these tasks are enabled only if python test source files are found (i.e. **`pythonTestFiles`** is not empty).
+
+### py.tests
+
+This task will trigger pytest tool to execute automated tests. This task is not incremental and will be executed each time it is called.
