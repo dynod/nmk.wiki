@@ -18,6 +18,11 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
 | pythonIsortStamp   | str     | "${outputDir}/.isort" | Stamp file for last isort tool execution |
 | pythonAnalysisReport | str   | "${outputDir}/flake-report" | Output folder for generated flake8 report |
+| pythonPackage      | str     | "UNKNOWN" | Name of the python package to be built |
+| pythonArtifacts    | str     | "${outputDir}/artifacts" | Output folder for built python artifacts |
+| pythonDist         | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}.tar.gz" | Python source distribution artifact |
+| pythonWheel        | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}-py3-none-any.whl" | Python wheel artifact |
+| pythonPackageRequirements | List[str] | | List of python dependencies for the built python package (will also be installed in current venv) |
 
 
 ***
@@ -50,3 +55,17 @@ This task will sort imports in python source code using the [isort](https://gith
 ### py.analyze
 
 This task will analyze the python source code using the [flake8](https://github.com/PyCQA/flake8) tool. The task will fail if there is at least one issue.
+
+## Build tasks
+
+All the following tasks are declared as **`build`** task dependencies.
+
+**Note:** these tasks are enabled only if python source files are found (i.e. **`pythonSrcFiles`** is not empty).
+
+### py.build
+
+This task will build both the python source distribution (**`pythonDist`**) and wheel (**`pythonWheel`**).
+
+### py.install
+
+This task will install the built python wheel in the current venv.
