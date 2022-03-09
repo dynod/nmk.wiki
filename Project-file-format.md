@@ -47,6 +47,7 @@ The exact syntax is **`github://<people>/<repo>/<version>/<subpath>`**, which tr
 >     - https://github.com/dynod/nmk/raw/main/src/tests/templates/simplest.yml
 >     - https://github.com/dynod/nmk/archive/refs/heads/main.zip!nmk-main/src/tests/templates/simplest.yml
 >     - github://dynod/nmk/main/src/tests/templates/simplest.yml # Same as above, but shorter version!
+>     - pip://nmk-python!plugin.yml
 > ```
 
 ## Repository definition
