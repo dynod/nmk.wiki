@@ -39,6 +39,7 @@ Supported archive formats are:
 The exact syntax is **`github://<people>/<repo>/<version>/<subpath>`**, which translates to:
   - **`https://github.com/<people>/<repo>/archive/refs/tag/<version>.zip!<repo>-<version>/<sub-path>`** if version starts with a digit (assuming that **`<version>`** is a tag name)
   - **`https://github.com/<people>/<repo>/archive/refs/heads/<version>.zip!<repo>-<version>/<sub-path>`** otherwise (assuming that **`<version>`** is a branch name)
+- **`pip://`** URL, allowing to reference a project file bundled in a python package that can be installed with **pip**
 
 > Example:
 > ```
