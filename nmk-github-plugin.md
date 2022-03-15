@@ -19,7 +19,7 @@ Here are the configuration items defined by the **`nmk-github`** plugin.
 
 All the following tasks are declared as **`setup`** task dependencies.
 
-### py.version
+### gh.actions
 
 This task is used to generate the **`githubAction`** file, to build the project with Github actions.
 
