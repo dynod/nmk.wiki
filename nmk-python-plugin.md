@@ -19,7 +19,7 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
 | pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
 | pythonIsortStamp   | str     | "${outputDir}/.isort" | Stamp file for last isort tool execution |
-| pythonAnalysisReport | str   | "${outputDir}/flake-report" | Output folder for generated flake8 report |
+| pythonFlakeStamp   | str     | "${outputDir}/.flake" | Stamp file for last flake8 tool execution |
 | pythonPackage      | str     | "UNKNOWN" | Name of the python package to be built |
 | pythonArtifacts    | str     | "${outputDir}/artifacts" | Output folder for built python artifacts |
 | pythonDist         | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}.tar.gz" | Python source distribution artifact |
