@@ -15,7 +15,7 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
 | pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
 | pythonSetupCfgFiles | List[str] |  | List of python setup file fragments, to be merged in generated setup file |
-| pythonSetupItems   | Dict[str, Dict[str,str]] | | Dict of sections/key/values setup item, to be updated after files merged in generated setup file |
+| pythonSetupItems   | Dict[str, Dict[str,str]] | | Dict of sections/key/values setup items, to be updated after files merged in generated setup file |
 | pythonSetupPyTemplate | str  | "${BASEDIR}/templates/setup.py" | Template for python setup executable file to be generated |
 | pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
 | pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
