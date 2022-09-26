@@ -17,6 +17,8 @@ Here are the configuration items defined by the **`nmk-vscode`** plugin.
 | vscodeNmkTaskTemplate  | str  | "${BASEDIR}/templates/nmk-tasks.json.jinja"        | Template for tasks using the nmk command    |
 | vscodeNmkTasks         | dict | Definition for build, clean, setup and tests tasks | Definition for tasks using the nmk command  |
 | vscodeDefaultBuildTask | str  | build                                              | Name of default build task (the one triggered with Ctrl+Shift+B) |
+| vscodeExtensions       | str  | "${vscodeFolder}/extensions.json"                  | VSCode recommended extensions file          |
+| vscodeExtensionsNames  | List[str] | []                                            | List of extensions names to be recommended  |
 
 
 ***
@@ -43,3 +45,7 @@ This task is used to generate the **`${vscodeTasks}`** file, by:
       * **`group`**: group for the command (typically build, test, ...); default is "build"
       * **`runOn`**: to be set to "folderOpen" if the command shall be executed on VS Code folder open; default is "default"
 * merging additional files from **`${vscodeTasksFiles}`** list.
+
+### vs.extensions
+
+This task is used to generate the **`${vscodeExtensions}`** file, from the recommended extensions names in **`${vscodeExtensionsNames}`** variable.
