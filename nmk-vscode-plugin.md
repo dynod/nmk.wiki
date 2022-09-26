@@ -12,6 +12,11 @@ Here are the configuration items defined by the **`nmk-vscode`** plugin.
 | vscodeSettingsItems       | Dict[str,str] | {} | Dict of VSCode settings items to be merged |
 | vscodeLaunch | str       | "${vscodeFolder}/launch.json"            | VSCode launch configurations file |
 | vscodeLaunchFiles | List[str] | [] | List of VSCode launch config files to be merged |
+| vscodeTasks            | str  | "${vscodeFolder}/tasks.json"                       | VSCode tasks file                           |
+| vscodeTasksFiles       | List[str] | []                                            | List of additional tasks files to be merged |
+| vscodeNmkTaskTemplate  | str  | "${BASEDIR}/templates/nmk-tasks.json.jinja"        | Template for tasks using the nmk command    |
+| vscodeNmkTasks         | dict | Definition for build, clean, setup and tests tasks | Definition for tasks using the nmk command  |
+| vscodeDefaultBuildTask | str  | build                                              | Name of default build task (the one triggered with Ctrl+Shift+B) |
 
 
 ***
@@ -28,3 +33,13 @@ This task is used to generate the **`${vscodeSettings}`** file, by merging setti
 ### vs.launch
 
 This task is used to generate the **`${vscodeLaunch}`** file, by merging launch configurations coming from **`${vscodeLaunchFiles}`** variable.
+
+### vs.tasks
+
+This task is used to generate the **`${vscodeTasks}`** file, by:
+* generating nmk command tasks from **`${vscodeNmkTasks}`** dict and **`${vscodeNmkTaskTemplate}`** template; dict definition:
+   * keys are the nmk command names
+   * values are also a dict, with following properties:
+      * **`group`**: group for the command (typically build, test, ...); default is "build"
+      * **`runOn`**: to be set to "folderOpen" if the command shall be executed on VS Code folder open; default is "default"
+* merging additional files from **`${vscodeTasksFiles}`** list.
