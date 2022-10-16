@@ -3,6 +3,7 @@
 * shareable/reusable/factorized build logic between projects
 
 Documentation pages:
+* [**Install**](Install)
 * [**Basic usage and command line options**](Basic-usage)
 * [**Project file format**](Project-file-format)
 * **Plugins:**
