@@ -11,3 +11,4 @@ Documentation pages:
   * [**nmk-python**](nmk-python-plugin)
   * [**nmk-github**](nmk-github-plugin)
   * [**nmk-vscode**](nmk-vscode-plugin)
+  * [**nmk-proto**](nmk-proto-plugin)
