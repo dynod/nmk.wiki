@@ -9,7 +9,8 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonVersion      | str       |    | Version converted for python packaging (see https://www.python.org/dev/peps/pep-0440/) for the current project, from **`gitVersion`** value |
 | pythonVersionStamp | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
 | pythonSrcFolders   | List[str] | ["${PROJECTDIR}/src"] | List of folders containing python source files |
-| pythonSrcFiles     | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
+| pythonFoundSrcFiles | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
+| pythonSrcFiles | List[Path] |  | Extensible list of python source files (initilialized from **`pythonSrcFiles`** list) |
 | pythonTestSources  | str       | "${PROJECTDIR}/src/tests" | Root folder for python test files |
 | pythonTestFiles    | List[Path] |  | Dynamically resolved list of python test source files (by browsing **`pythonTestSources`** content) |
 | pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
@@ -18,8 +19,7 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonSetupItems   | Dict[str, Dict[str,str]] | | Dict of sections/key/values setup items, to be updated after files merged in generated setup file |
 | pythonSetupPyTemplate | str  | "${BASEDIR}/templates/setup.py" | Template for python setup executable file to be generated |
 | pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
-| pythonBlackStamp   | str     | "${outputDir}/.black" | Stamp file for last black tool execution |
-| pythonIsortStamp   | str     | "${outputDir}/.isort" | Stamp file for last isort tool execution |
+| pythonFormatStamp  | str     | "${outputDir}/.format" | Stamp file for last vode format tools execution |
 | pythonFlakeStamp   | str     | "${outputDir}/.flake" | Stamp file for last flake8 tool execution |
 | pythonPackage      | str     | "UNKNOWN" | Name of the python package to be built |
 | pythonArtifacts    | str     | "${outputDir}/artifacts" | Output folder for built python artifacts |
@@ -55,11 +55,9 @@ Setup file fragments are processed as [Jinja templates](https://jinja.palletspro
 
 ### py.format
 
-This task will format the python source code using the [black](https://github.com/psf/black) tool.
-
-### py.sort
-
-This task will sort imports in python source code using the [isort](https://github.com/PyCQA/isort) tool.
+This task will format the python source code using following tools:
+* [black](https://github.com/psf/black)
+* [isort](https://github.com/PyCQA/isort)
 
 ### py.analyze
 
