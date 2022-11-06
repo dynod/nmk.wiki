@@ -8,10 +8,10 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | --------           | --------  | ----------------- | --------- |
 | pythonVersion      | str       |    | Version converted for python packaging (see https://www.python.org/dev/peps/pep-0440/) for the current project, from **`gitVersion`** value |
 | pythonVersionStamp | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
-| pythonSrcFolders   | List[str] | ["${PROJECTDIR}/src"] | List of folders containing python source files |
+| pythonSrcFolders   | List[str] | ["${sourceDir}"] | List of folders containing python source files |
 | pythonFoundSrcFiles | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
 | pythonSrcFiles | List[Path] |  | Extensible list of python source files (initilialized from **`pythonSrcFiles`** list) |
-| pythonTestSources  | str       | "${PROJECTDIR}/src/tests" | Root folder for python test files |
+| pythonTestSources  | str       | "${sourceDir}/tests" | Root folder for python test files |
 | pythonTestFiles    | List[Path] |  | Dynamically resolved list of python test source files (by browsing **`pythonTestSources`** content) |
 | pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
 | pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
