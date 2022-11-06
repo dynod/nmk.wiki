@@ -6,6 +6,7 @@ Here are the configuration items defined by the **`nmk-base`** plugin.
 
 | **Name**           | **Type**  | **Default value** | **Usage** |
 | --------           | --------  | ----------------- | --------- |
+| sourceDir          | str       | "${PROJECTDIR}/src" | Main source directory for the project (containing source files; used by other plugins) |
 | outputDir          | str       | "${PROJECTDIR}/out" | Output folder used to generate build artifacts, temporary files, tools reports, etc... |
 | nmkPluginsVersions | object    |                   | Plugins versions, indexed by names, to be displayed by **`version`** task |
 | nmkPluginsDocs     | object    |                   | Plugins helps pages URLs indexed by names, to be displayed by **`help`** task |
