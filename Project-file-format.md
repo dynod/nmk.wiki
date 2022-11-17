@@ -220,9 +220,11 @@ Following items are built-in and contributed by **`nmk`** itself
 Name | Type | Description
 ---- | ---- | -----------
 **`pythonPath`** | list | list of Python path contributions (see below)
-**`ROOTDIR`** | Path | path to the **`nmk`** root directory
-**`CACHEDIR`** | Path | path to the **`.nmk`** cache directory
+**`ROOTDIR`** | Path | path to the **`nmk`** root directory (parent of the venv folder)
+**`ROOTDIR_NMK`** | Path | path to the **`.nmk`** directory relative to root folder (where will be written nmk log files)
+**`CACHEDIR`** | Path | path to the **`nmk`** cache directory
 **`PROJECTDIR`** | Path | path to the parent directory of the entry project file (the one specified as main **`nmk`** input for the current build)
+**`PROJECTDIR_NMK`** | Path | path to the **`.nmk`** directory relative to project folder
 **`PROJECTFILES`** | list | list of all resolved project files (by following references from main project file)
 **`ENV`** | dict | current **`nmk`** process environment variables
 **`BASEDIR`** | str | path to the parent directory of the currently processed project file
