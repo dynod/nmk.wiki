@@ -21,6 +21,7 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonLineLength   | int     | 160  | Line length for python source files (used by different source processing tools) |
 | pythonFormatStamp  | str     | "${outputDir}/.format" | Stamp file for last vode format tools execution |
 | pythonFlakeStamp   | str     | "${outputDir}/.flake" | Stamp file for last flake8 tool execution |
+| pythonIgnoredRules | List[str] | | List of flake8 ignored rules |
 | pythonPackage      | str     | "UNKNOWN" | Name of the python package to be built |
 | pythonArtifacts    | str     | "${outputDir}/artifacts" | Output folder for built python artifacts |
 | pythonDist         | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}.tar.gz" | Python source distribution artifact |
