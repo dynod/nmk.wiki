@@ -8,3 +8,4 @@
   * [**nmk-github**](nmk-github-plugin)
   * [**nmk-vscode**](nmk-vscode-plugin)
   * [**nmk-proto**](nmk-proto-plugin)
+  * [**nmk-badges**](nmk-badges-plugin)
