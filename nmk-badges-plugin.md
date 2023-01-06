@@ -8,8 +8,8 @@ Here are the configuration items defined by the **`nmk-badges`** plugin.
 | --------             | --------  | ----------------- | --------- |
 | badgesTarget         | str       | "${PROJECTDIR}/README.md" | Target markdown file for badges generation |
 | badgesStamp          | str       | "${outputDir}/.badges"            | Badges generation stamp file |
-| badgesBeginPattern   | str       | "<!-- NMK-BADGES-BEGIN -->" | Begin pattern for badges insertion in markdown file |
-| badgesEndPattern     | str       | "<!-- NMK-BADGES-END -->"   | End pattern for badges insertion in markdown file |
+| badgesBeginPattern   | str       | "\<!-- NMK-BADGES-BEGIN -->" | Begin pattern for badges insertion in markdown file |
+| badgesEndPattern     | str       | "\<!-- NMK-BADGES-END -->"   | End pattern for badges insertion in markdown file |
 | badges               | List[Dict]| {} | List of badges to be generated. Each item in this list is expected to be an object with the following keys:<br />- *alt*: Alternative text for the badge image<br />- *img*: Badge image URL<br />- *url*: Badge target link URL |
 
 
