@@ -23,6 +23,8 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonFlakeStamp   | str     | "${outputDir}/.flake" | Stamp file for last flake8 tool execution |
 | pythonIgnoredRules | List[str] | | List of flake8 ignored rules |
 | pythonPackage      | str     | "UNKNOWN" | Name of the python package to be built |
+| pythonMinVersion   | str     | "3.8"     | Minimum python version supported by this package |
+| pythonMaxVersion   | str     | "3.11"    | Maximum python version supported by this package |
 | pythonArtifacts    | str     | "${outputDir}/artifacts" | Output folder for built python artifacts |
 | pythonDist         | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}.tar.gz" | Python source distribution artifact |
 | pythonWheel        | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}-py3-none-any.whl" | Python wheel artifact |
