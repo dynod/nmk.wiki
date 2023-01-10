@@ -8,7 +8,7 @@ Here are the configuration items defined by the **`nmk-github`** plugin.
 | --------             | --------  | ----------------- | --------- |
 | githubAction         | str       | "${PROJECTDIR}/.github/workflows/build.yml" | Github actions file to be generated |
 | githubActionTemplate | str       | "${BASEDIR}/templates/build.yml"            | Github actions template file |
-| githubPythonVersions | List[str] | [] | List of python versions to be tested in Github actions |
+| githubPythonVersions | List[str] | [] | List of python versions to be tested in Github actions. If not set and if **`nmk-python`** plugin is used, the python versions supported range will be used instead. Otherwise default value is used. |
 | githubOSImages       | List[str] | ["ubuntu-latest", "windows-latest"] | List of OS images to be tested in Github actions |
 | githubCommand        | str | "source loadme.sh nmk tests" | Build command for Github action |
 | githubLicense        | str       | "MPL"   | Name of the license to be displayed in the generated README badge, if any |
