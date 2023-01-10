@@ -8,7 +8,8 @@ Here are the configuration items defined by the **`nmk-github`** plugin.
 | --------             | --------  | ----------------- | --------- |
 | githubAction         | str       | "${PROJECTDIR}/.github/workflows/build.yml" | Github actions file to be generated |
 | githubActionTemplate | str       | "${BASEDIR}/templates/build.yml"            | Github actions template file |
-| githubPythonVersions | List[str] | [] | List of python versions to be tested in Github actions. If not set and if **`nmk-python`** plugin is used, the supported python versions range will be used instead. Otherwise default value is used. |
+| githubPythonVersions | List[str] | [] | List of python versions to be tested in Github actions (manual configuration). |
+| githubDetectedPythonVersions | List[str] | Generated | List of python versions to be tested in Github actions. Returns **`githubPythonVersions`** is set. Otherwise if **`nmk-python`** plugin is used, the supported python versions range will be returned instead. Otherwise returns []. |
 | githubOSImages       | List[str] | ["ubuntu-latest", "windows-latest"] | List of OS images to be tested in Github actions |
 | githubCommand        | str | "source loadme.sh nmk tests" | Build command for Github action |
 | githubLicense        | str       | "MPL"   | Name of the license to be displayed in the generated README badge, if any |
@@ -25,4 +26,4 @@ All the following tasks are declared as **`setup`** task dependencies.
 
 This task is used to generate the **`githubAction`** file, to build the project with Github actions.
 
-**Note:** these tasks are enabled only if python versions are defined (i.e. **`githubPythonVersions`** is not empty).
+**Note:** these tasks are enabled only if python versions are defined (i.e. **`githubDetectedPythonVersions`** is not empty).
