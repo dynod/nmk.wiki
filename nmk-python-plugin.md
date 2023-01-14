@@ -30,7 +30,7 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonWheel        | str     | "${pythonArtifacts}/${pythonPackage}-${pythonVersion}-py3-none-any.whl" | Python wheel artifact |
 | pythonPackageRequirements | List[str] | | List of python dependencies for the built python package (will also be installed in current venv) |
 | pythonCoverageHtmlReport | str | "${outputDir}/coverage-report" | Output folder for coverage report (HTML format) |
-| pythonCoverageXmlReport | str | "${outputDir}/coverage-report" | Output file for coverage report (XML format) |
+| pythonCoverageXmlReport | str | "${outputDir}/coverage.xml" | Output file for coverage report (XML format) |
 | pythonCoverageFile | str | "${outputDir}/.coverage" | Output data file for coverage |
 | pythonTestOutput | str | "${outputDir}/tests" | Output folder for python tests |
 | pytestExtraArgs | str | "--cov-fail-under=100" | Command line arguments for pytest |
