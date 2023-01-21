@@ -13,6 +13,8 @@ Here are the configuration items defined by the **`nmk-github`** plugin.
 | githubOSImages       | List[str] | ["ubuntu-latest", "windows-latest"] | List of OS images to be tested in Github actions |
 | githubCommand        | str | "source loadme.sh nmk tests" | Build command for Github action |
 | githubLicense        | str       | "MPL"   | Name of the license to be displayed in the generated README badge, if any |
+| githubUser           | str       | Detected from git remote URL | Github account user name |
+| githubRepo           | str       | Detected from git remote URL | Github repository name |
 
 
 ***
