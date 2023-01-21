@@ -214,6 +214,12 @@ Special cases:
 > { "someConfig": "--foo--/123" }
 > ```
 
+Using some specific syntax, it is possible to configure the reference resolution behavior:
+* The **`${r!name}`** syntax will try to convert the referenced value to a path relative to the current project one. Specific behaviors:
+  * if the referenced value is a list, all list items will be converted to a relative path
+  * if the referenced value is a dict, all dict items will be converted to a relative path
+  * if any relative path conversion fails (value is not relative to project path), the build will fail
+
 ## Built-in config items
 
 Following items are built-in and contributed by **`nmk`** itself
