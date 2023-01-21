@@ -15,6 +15,8 @@ Here are the configuration items defined by the **`nmk-github`** plugin.
 | githubLicense        | str       | "MPL"   | Name of the license to be displayed in the generated README badge, if any |
 | githubUser           | str       | Detected from git remote URL | Github account user name |
 | githubRepo           | str       | Detected from git remote URL | Github repository name |
+| githubBuildSteps     | List[dict] | [] | List of extra build steps to be contributed in the generated Github actions file. These steps are added after the **`nmk tests`** step. Each step is an object with the [Github action model](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions) keys ("name", "using", etc...).<br /><br />Extra keys allow to condition the generation of the step:<br />-*\_\_if\_\_*: the step is generated only if the referenced config item is set (see tasks condition for more information)<br />-*\_\_unless\_\_*: the step is generated unless the referenced config item is set |
+| githubPublishSteps     | List[dict] | [] | List of extra publish steps to be contributed in the generated Github actions file. These steps are added after the **`nmk build`** step (triggered on tag push). |
 
 
 ***
