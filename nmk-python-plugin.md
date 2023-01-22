@@ -9,10 +9,11 @@ Here are the configuration items defined by the **`nmk-python`** plugin.
 | pythonVersion      | str       |    | Version converted for python packaging (see https://www.python.org/dev/peps/pep-0440/) for the current project, from **`gitVersion`** value |
 | pythonVersionStamp | str       |    | Python version stamp file, updated each time **`pythonVersion`** value changes |
 | pythonSrcFolders   | List[str] | ["${sourceDir}"] | List of folders containing python source files |
-| pythonFoundSrcFiles | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content) |
-| pythonSrcFiles | List[Path] |  | Extensible list of python source files (initilialized from **`pythonSrcFiles`** list) |
+| pythonFoundSrcFiles | List[Path] |  | Dynamically resolved list of python source files (by browsing **`pythonSrcFolders`** content), excluding generated + test ones |
+| pythonGeneratedSrcFiles | List[Path] | [] | Extensible list of python generated source files (too be used by source code generation plug-ins |
 | pythonTestSources  | str       | "${sourceDir}/tests" | Root folder for python test files |
-| pythonTestFiles    | List[Path] |  | Dynamically resolved list of python test source files (by browsing **`pythonTestSources`** content) |
+| pythonTestSrcFiles    | List[Path] |  | Dynamically resolved list of python test source files (by browsing **`pythonTestSources`** content) |
+| pythonSrcFiles | List[Path] |  | Merge of **`pythonFoundSrcFiles`**, **`pythonGeneratedSrcFiles`** and **`pythonTestSrcFiles`** lists |
 | pythonSetupCfg     | str       | "${PROJECTDIR}/setup.cfg" | Python setup config file to be generated |
 | pythonSetupPy      | str       | "${PROJECTDIR}/setup.py" | Python setup executable file to be generated |
 | pythonSetupCfgFiles | List[str] |  | List of python setup file fragments, to be merged in generated setup file |
