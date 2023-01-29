@@ -8,6 +8,7 @@ Here are the configuration items defined by the **`nmk-proto`** plugin.
 | --------             | --------  | -----------------      | --------- |
 | protoFolder         | str        | "${PROJECTDIR}/protos" | Folder for proto sources |
 | protoDeps           | List[str]  | []                     | Extra proto paths for code generation |
+| protoDisableCheck   | bool       | False                  | Is set to true, disable all generated code check tasks (see below) |
 
 
 ***
