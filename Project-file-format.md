@@ -56,6 +56,7 @@ A repository is defined either as:
 - an object allowing to define more details about the repository, including:
   - its **`remote`** URL (mandatory)
   - its **`local`** path (optional; if expected to be found as cloned locally; typically happens when the referencing project is cloned as a submodule)
+  - an **`override**` boolean option (optional, default is False); if set to true, all references (in the whole project) to this repository remote path will be replaced by references to the local path
 
 > Example:
 > ```
@@ -225,7 +226,6 @@ Using some specific syntax, it is possible to configure the reference resolution
 Following items are built-in and contributed by **`nmk`** itself
 Name | Type | Description
 ---- | ---- | -----------
-**`pythonPath`** | list | list of Python path contributions (see below)
 **`ROOTDIR`** | Path | path to the **`nmk`** root directory (parent of the venv folder)
 **`ROOTDIR_NMK`** | Path | path to the **`.nmk`** directory relative to root folder (where will be written nmk log files)
 **`CACHEDIR`** | Path | path to the **`nmk`** cache directory
@@ -317,13 +317,13 @@ Any other type will raise an error
 
 # Contributing to python path
 
-For elements referencing a Python class (config items, build tasks), the referenced module is expected to be found on the Python path of the running **`nmk`** instance. If the referenced module is not installed in this instance virtualenv but in a local file, it is possible to dynamically contribute to the Python path by adding value(s) to the **`pythonPath`** config array item. Contributed values should be relative to the current project file parent directory using the **`BASEDIR`** built-in config.
+For elements referencing a Python class (config items, build tasks), the referenced module is expected to be found on the Python path of the running **`nmk`** instance. If the referenced module is not installed in this instance virtualenv but in a local file, it is possible to dynamically contribute to the Python path by adding value(s) to the top-level **`path`** array item. Contributed values should be relative to the current project file parent directory.
 
 > Example of resolver definition
 > ```
+> path:
+>   - src  # src sub-folder (relative to this file) contains a mymodule.py file defining the MyResolver class
 > config:
->   pythonPath:
->     - ${BASEDIR}/src  # src sub-folder (relative to this file) contains a mymodule.py file defining the MyResolver class
 >   myDynamicItem:
 >     __resolver__: mymodule.MyResolver
 > ```
