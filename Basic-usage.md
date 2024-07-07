@@ -4,38 +4,41 @@ Use **`nmk -h`** to get live help about these options in the terminal.
 
 ```
 user@host:~$ $ nmk -h
-usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-r R] [--no-cache] [-p P] [--config JSON|K=V] [--print K] [--dry-run] [--force] [task [task ...]]
+usage: nmk [-h] [-V] [-q | --info | -v] [--log-file L] [--no-logs] [-r R] [--no-cache] [-p P] [--config JSON|K=V] [--print K] [--dry-run] [--force]
+           [--skip SKIPPED_TASKS]
+           [task ...]
 
 Next-gen make-like build system
 
 positional arguments:
-  task               build task to execute
+  task                  build task to execute
 
-optional arguments:
-  -h, --help         show this help message and exit
-  -V, --version      show program's version number and exit
+options:
+  -h, --help            show this help message and exit
+  -V, --version         show program's version number and exit
 
 logging options:
-  -q, --quiet        quiet mode (only warning/error messages)
-  --info             default mode
-  -v, --verbose      verbose mode (all messages, including debug ones)
-  --log-file L       write logs to L (default: {ROOTDIR}/.nmk/nmk.log)
-  --no-logs          disable logging
+  -q, --quiet           quiet mode (only warning/error messages)
+  --info                default mode
+  -v, --verbose         verbose mode (all messages, including debug ones)
+  --log-file L          write logs to L (default: {ROOTDIR}/.nmk/nmk.log)
+  --no-logs             disable logging
 
 root folder options:
-  -r R, --root R     root folder (default: virtual env parent)
-  --no-cache         clear cache before resolving references
+  -r R, --root R        root folder (default: virtual env parent)
+  --no-cache            clear cache before resolving references
 
 project options:
-  -p P, --project P  project file (default: nmk.yml)
+  -p P, --project P     project file (default: nmk.yml)
 
 config options:
-  --config JSON|K=V  contribute or override config item(s)
-  --print K          print required config item(s) and exit
+  --config JSON|K=V     contribute or override config item(s)
+  --print K             print required config item(s) and exit
 
 build options:
-  --dry-run          list tasks to be executed and exit
-  --force, -f        force tasks rebuild
+  --dry-run             list tasks to be executed and exit
+  --force, -f           force tasks rebuild
+  --skip SKIPPED_TASKS  skip specified task
 ```
 
 ***
@@ -165,3 +168,7 @@ If the **`--dry-run`** option is used, **`nmk`** will only print the sequence of
 ## Force
 
 If the **`--force`** option is used, there are no "outputs vs inputs" checks ans all tasks are forced to be rebuilt.
+
+## Skip
+
+If the **`--skip`** option is used, the specified task are explicitly skipped during build.
