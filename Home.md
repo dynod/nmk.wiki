@@ -6,5 +6,3 @@ Documentation pages:
 * [**Install**](Install)
 * [**Basic usage and command line options**](Basic-usage)
 * [**Project file format**](Project-file-format)
-* **Plugins:**
-  * [**nmk-python**](nmk-python-plugin)
